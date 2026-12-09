@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openai-agentic-security-harness"
+version = "0.1.0"
+description = "Production guardrails for OpenAI Responses API & MCP agents: OWASP MCP/LLM01 firewall, hash-chained audit logs, shared read-only context indexing, and anti-circular G=1 independent verification."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Dukjoon Jung", email = "jungdukjoon@gmail.com"},
+]
+keywords = [
+    "openai",
+    "responses-api",
+    "mcp",
+    "agentic-security",
+    "owasp-llm",
+    "owasp-mcp",
+    "guardrails",
+    "physical-ai",
+    "verification",
+]
+dependencies = [
+    "openai>=1.70.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+oaish-eval = "oaish.evals:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

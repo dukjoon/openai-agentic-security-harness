@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run Cybersecurity & Physical AI regression eval suite
+        run: python -m oaish.evals
+      - name: Run offline demos
+        run: |
+          python examples/cybersecurity_mcp_demo.py
+          python examples/physical_ai_g1_demo.py
