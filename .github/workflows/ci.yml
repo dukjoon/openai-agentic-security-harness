@@ -27,3 +27,4 @@ jobs:
         run: |
           python examples/cybersecurity_mcp_demo.py
           python examples/physical_ai_g1_demo.py
+          python examples/live_openai_smoke.py

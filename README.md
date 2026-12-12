@@ -55,15 +55,17 @@ flowchart LR
 
 ## Empirical Field Findings (Why These Defaults Matter)
 
-These controls were extracted from live multi-role agent benchmarks on complex physical-engineering tasks (37 raw project files, 300+ tool turns, Docker `network=none` isolation):
+These controls were extracted from controlled A/B evaluations on the **Kaggle Google Research Physical-Engineering's Last Exam (PLE)** benchmark (`wind-diaphragm-shear`, 37 raw project files, 300+ tool turns, Docker `network=none`, evaluated on `gemini-3.8-flash` / Vertex AI) and translated into **model-agnostic runtime controls** for startups building on the **OpenAI Responses API & MCP**:
 
 | Metric (v1 Baseline vs. v2 Indexed + Anti-Circular) | Baseline (v1) | With Index + Guard (v2) | Empirical Takeaway |
 |---|---:|---:|---|
 | **Planner Latency / Turns** | 625s / 46 turns | **135s / 14 turns (-78.4%)** | Pre-built shared raw input index removes cold-read waste |
-| **Total Wall-Clock Runtime** | 4,085s (68.1 min) | **2,450s (40.8 min, -40.0%)** | Significant latency win with zero accuracy tradeoff when Worker isn't turn-starved |
+| **Total Wall-Clock Runtime** | 4,085s (68.1 min) | **2,450s (40.8 min, -40.0%)** | Significant latency win when Worker isn't turn-starved |
 | **Total Input / Output Tokens** | 20.81M / 376K (89.7% cached) | **13.46M / 294K (-35% / -22%)** | Preserves high prompt-cache hit rates while cutting redundant turns |
 | **False `PASS` Verdicts** | 1 (Verifier imported Worker solver) | **0 (both rounds caught real defects)** | Runtime anti-circularity guard eliminates confirmation bias |
-| **Turn-Cap Cliff Warning** | Worker uncapped (104 turns, 40 rows) | Worker capped at 75 turns (25 rows) | **Never starve Worker/Verifier with tight low turn caps** — cap Planning only! |
+| **Turn-Cap Cliff Warning (Reward Trade-off)** | Uncapped Worker (104 turns, 40 rows, reward `0.2349`) | 75-turn Worker cap (25 rows, reward `0.1159`) | **Never starve Worker/Verifier with tight low turn caps** — cap Planning only! |
+
+> **Methodology Note:** CI unit tests and the 6-scenario eval CLI run deterministically via `MockResponsesBackend` so anyone can reproduce them at zero API cost. To verify live **OpenAI Responses API** (`responses.parse` Structured Outputs + `cached_tokens` telemetry), run `examples/live_openai_smoke.py --live --model gpt-4.1-mini` with your own `OPENAI_API_KEY`.
 
 Read the full 1-page Applied AI analysis in [`docs/PRODUCT_FEEDBACK_MEMO.md`](docs/PRODUCT_FEEDBACK_MEMO.md).
 
@@ -85,11 +87,14 @@ PYTHONPATH=src python3 examples/cybersecurity_mcp_demo.py
 # 3. Run the Physical AI G=1 Multi-Role Verification demo (offline mock)
 PYTHONPATH=src python3 examples/physical_ai_g1_demo.py
 
-# 4. Run against the live OpenAI Responses API
+# 4. Run a fast live OpenAI Responses API smoke test (~$0.001) + telemetry summary
 export OPENAI_API_KEY="sk-..."
+PYTHONPATH=src python3 examples/live_openai_smoke.py --live --model gpt-4.1-mini
+
+# 5. Run the full Physical AI G=1 demo against the live OpenAI Responses API
 PYTHONPATH=src python3 examples/physical_ai_g1_demo.py --live --model gpt-4.1
 
-# 5. Run the unit test suite
+# 6. Run the unit test suite
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 

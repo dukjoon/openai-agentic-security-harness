@@ -2,7 +2,7 @@
 
 **Author:** Dukjoon Jung (Independent AI Systems Builder & Technical Advisor)  
 **Target Audience:** Applied AI Engineering, Platform Product, and Agentic Research Teams  
-**Scope:** Empirical synthesis from long-horizon physical-engineering agent benchmarks (300+ tool turns, Docker `network=none` isolation), live capital-capped financial MCP execution, and enterprise/startup agent enablement workshops (100+ practitioners across central banking, defense, and early-stage startups).
+**Scope:** Empirical synthesis from controlled long-horizon physical-engineering agent benchmarks (**Kaggle Google Research PLE**, `wind-diaphragm-shear`, 300+ tool turns, Docker `network=none`, baseline evaluated on `gemini-3.8-flash` / Vertex AI), fail-closed live AWS EC2 financial execution & KIS FastMCP security gap analysis, and enterprise/startup agent enablement workshops (**220+ practitioners** across Bank of Korea OpenAI Codex sessions, Hanwha Systems AX cohorts, universities, and early-stage startups). All runtime guardrails below have been codified as model-agnostic primitives targeting the **OpenAI Responses API & MCP** (`oaish`).
 
 ---
 
@@ -60,7 +60,7 @@ Across a 20.8M input-token trajectory, automatic prompt caching achieved an **89
 
 ## 4. Field Signal: What Regulated Startups Need to Adopt Frontier APIs Safely
 
-From training 19 central bank practitioners (live **OpenAI Codex** hands-on debugging), ~80 defense-sector team leads, and advising early-stage startups:
+From training ~20 central bank practitioners (live **OpenAI Codex** hands-on workshops at the Bank of Korea), ~160 defense-sector leads & staff across 9 cohorts (**4.7+/5.0** rating at Hanwha Systems), and advising early-stage startups:
 
 - **Top objection is never capability—it is blast radius & auditability.** Teams ask: *"What if an external email triggers a mutating tool call? What if a debug log leaks a credential or customer RRN into the prompt? How do we prove to auditors what the agent did?"*
 - Packaging four deterministic primitives directly at the MCP/tool boundary—**(1) `READ_ONLY / DRY_RUN / MUTATING` tiers + HITL approval, (2) cumulative risk caps, (3) outbound secret/PII redaction + OWASP LLM01 untrusted-data framing, and (4) SHA-256 hash-chained audit logs**—unblocks security reviews far faster than prompt-only instructions.
