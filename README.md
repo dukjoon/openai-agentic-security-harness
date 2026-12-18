@@ -1,10 +1,13 @@
 # OpenAI Agentic Security & Verification Harness (`oaish`)
 
-> **Fail-closed production guardrails for OpenAI Responses API & MCP agents** — purpose-built for startups shipping high-stakes agentic workflows in **Cybersecurity**, **Hardware & Physical AI**, **FinTech**, and **Regulated Domains**.
+> **Reusable enablement starter kit & fail-closed production guardrails for OpenAI Responses API, Codex & MCP agents** — built for enterprise teams and startups moving high-stakes AI workflows safely from workshops and prototypes to production.
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 [![OpenAI Responses API](https://img.shields.io/badge/OpenAI-Responses_API_%2B_Structured_Outputs-10A37F.svg)](src/oaish/openai_client.py)
+[![Workshop Playbook](https://img.shields.io/badge/Enablement-90--Min_Workshop_Playbook-0F766E.svg)](docs/ENABLEMENT_WORKSHOP_PLAYBOOK.md)
+
+- **Runnable Field Assets:** [`docs/ENABLEMENT_WORKSHOP_PLAYBOOK.md`](docs/ENABLEMENT_WORKSHOP_PLAYBOOK.md) (90-min multi-audience executive/developer workshop & 30-day adoption scorecard) · [`docs/PRODUCT_FEEDBACK_MEMO.md`](docs/PRODUCT_FEEDBACK_MEMO.md) (empirical field-to-product feedback memo)
 
 ---
 
