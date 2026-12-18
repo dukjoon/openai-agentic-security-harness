@@ -3,7 +3,7 @@
 
 **Author:** Dukjoon Jung (Technical Enablement Lead & Applied AI Builder)  
 **Target Audiences:** Executive Sponsors (Team Leads / CISOs / CTOs), Business Practitioners, and Hands-On Developers  
-**Field Provenance:** Distilled from **220+ enterprise, central-bank, and university practitioners** across live **OpenAI Codex** sessions (Bank of Korea), **9 Enterprise AX cohorts** (~160 leads & engineers, 4.7+/5.0 rating at Hanwha Systems), and regulated production deployments.
+**Field Provenance:** Distilled from **220+ enterprise, central-bank, and university practitioners** across live **OpenAI Codex** sessions (Bank of Korea), **9 Enterprise AX cohorts** at Hanwha Systems (approximately 200 team leads and staff, with an average satisfaction score of at least 4.7/5 reported by the program manager), and regulated production deployments.
 
 ---
 
